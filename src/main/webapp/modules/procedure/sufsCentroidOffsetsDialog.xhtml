@@ -16,12 +16,12 @@ function runDrawSufsOffsets() {
 
 	ctx.translate(-25,-10);
 
-	window.setTimeout("drawSufsCentroidOffsets()", 10);
+	window.setTimeout(function() {drawSufsCentroidOffsets(); }, 10);
 	
-	$(PF('sufsCentroidOffsetDisplayDialog').jqId).bind('resize', function(){
+	$(PF('sufsCentroidOffsetDisplayDialog').jqId).on('resize', function(){
 		if (!resizing) {
 			resizing = true;
-			window.setTimeout("sufsCentroidOffsetsResizeHandler()", 100);
+			window.setTimeout(sufsCentroidOffsetsResizeHandler(), 100);
 		}
 	})
 }

@@ -16,12 +16,12 @@ function runDrawAvgSufsOffsets() {
 
 	ctx.translate(-25,-10);
 
-	window.setTimeout("drawAvgSufsCentroidOffsets()", 10);
+	window.setTimeout(function() {drawAvgSufsCentroidOffsets(); }, 10);
 	
-	$(PF('avgSufsCentroidOffsetDisplayDialog').jqId).bind('resize', function(){
+	$(PF('avgSufsCentroidOffsetDisplayDialog').jqId).on('resize', function(){
 		if (!resizing) {
 			resizing = true;
-			window.setTimeout("avgSufsCentroidOffsetsResizeHandler()", 100);
+			window.setTimeout(avgSufsCentroidOffsetsResizeHandler(), 100);
 		}
 	})
 }

@@ -20,12 +20,12 @@ function runDrawOffsets() {
 
 	ctx.translate(-25, -10);
 
-	window.setTimeout("drawCentroidOffsets(true,true)", 10);
+	window.setTimeout(function() {drawCentroidOffsets(true,true); }, 10);
 	
-	$(PF('centroidOffsetDisplayDialog').jqId).bind('resize', function(){
+	$(PF('centroidOffsetDisplayDialog').jqId).on('resize', function(){
 		if (!resizing) {
 			resizing = true;
-			window.setTimeout("centroidOffsetsResizeHandler()", 100);
+			window.setTimeout(centroidOffsetsResizeHandler(), 100);
 		}
 	})
 }

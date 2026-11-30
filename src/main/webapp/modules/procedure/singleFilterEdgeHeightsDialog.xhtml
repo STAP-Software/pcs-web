@@ -20,12 +20,12 @@ function runDrawSingleFilterEdgeHeights() {
 
 	ctx.translate(-25,-10);
 
-	window.setTimeout("drawSingleFilterEdgeHeights(true,true,true)", 10);
+	window.setTimeout(function() {drawSingleFilterEdgeHeights(true,true,true); }, 10);
 	
-	$(PF('singleFilterEdgeHeightsDisplayDialog').jqId).bind('resize', function(){
+	$(PF('singleFilterEdgeHeightsDisplayDialog').jqId).on('resize', function(){
 		if (!resizing) {
 			resizing = true;
-			window.setTimeout("singleFilterEdgeHeightsResizeHandler()", 100);
+			window.setTimeout(singleFilterEdgeHeightsResizeHandler(), 100);
 		}
 	})
 }

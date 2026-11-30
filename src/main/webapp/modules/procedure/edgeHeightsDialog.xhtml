@@ -21,12 +21,12 @@ function runDrawEdgeHeights() {
 	ctx.translate(-25,-10);
 	//ctx.scale(0.61, 0.61);
 
-	window.setTimeout("drawEdgeHeights(true,true,true)", 10);
+	window.setTimeout(function() {drawEdgeHeights(true,true,true); }, 10);
 	
-	$(PF('edgeHeightsDisplayDialog').jqId).bind('resize', function(){
+	$(PF('edgeHeightsDisplayDialog').jqId).on('resize', function(){
 		if (!resizing) {
 			resizing = true;
-			window.setTimeout("edgeHeightsResizeHandler()", 100);
+			window.setTimeout(edgeHeightsResizeHandler(), 100);
 		}
 	})
 	

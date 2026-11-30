@@ -25,12 +25,12 @@ function runDrawActDeltas() {
 	var cl = document.getElementById("legendCanvas");
 	var ctxl = cl.getContext("2d");
 
-	window.setTimeout("drawActDeltas(true,true,true,true,false)", 10);
+	window.setTimeout(function() {drawActDeltas(true,true,true,true,false); }, 10);
 	
-	$(PF('actuatorDeltasDisplayDialog').jqId).bind('resize', function(){
+	$(PF('actuatorDeltasDisplayDialog').jqId).on('resize', function(){
 		if (!resizing) {
 			resizing = true;
-			window.setTimeout("actuatorDeltasResizeHandler()", 50);
+			window.setTimeout(actuatorDeltasResizeHandler(), 50);
 		}
 	})
 }

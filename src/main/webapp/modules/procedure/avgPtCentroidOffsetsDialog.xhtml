@@ -18,12 +18,12 @@ function runDrawAvgPtOffsets() {
 
 	ctx.translate(-25,-10);
 
-	window.setTimeout("drawAvgPtCentroidOffsets(true,true)", 10);
+	window.setTimeout(function() { drawAvgPtCentroidOffsets(true,true); }, 10);
 	
-	$(PF('avgPtCentroidOffsetDisplayDialog').jqId).bind('resize', function(){
+	$(PF('avgPtCentroidOffsetDisplayDialog').jqId).on('resize', function(){
 		if (!resizing) {
 			resizing = true;
-			window.setTimeout("avgPtCentroidOffsetsResizeHandler()", 100);
+			window.setTimeout(avgPtCentroidOffsetsResizeHandler(), 100);
 		}
 	})
 }
