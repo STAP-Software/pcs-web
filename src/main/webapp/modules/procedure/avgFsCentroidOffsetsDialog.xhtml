@@ -20,7 +20,7 @@ function runDrawAvgFsOffsets() {
 
 	window.setTimeout(function() {drawAvgFsCentroidOffsets(true,true); }, 10);
 	
-	$(PF('avgFsCentroidOffsetDisplayDialog').jqId).on('resize', function(){
+	$(PF('avgFsCentroidOffsetDisplayDialog').jqId).off('resize.viz').on('resize.viz', function(){
 		if (!resizing) {
 			resizing = true;
 			window.setTimeout(avgFsCentroidOffsetsResizeHandler(), 100);

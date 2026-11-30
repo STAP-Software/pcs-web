@@ -27,7 +27,7 @@ function runDrawActDeltas() {
 
 	window.setTimeout(function() {drawActDeltas(true,true,true,true,false); }, 10);
 	
-	$(PF('actuatorDeltasDisplayDialog').jqId).on('resize', function(){
+	$(PF('actuatorDeltasDisplayDialog').jqId).off('resize.viz').on('resize.viz', function(){
 		if (!resizing) {
 			resizing = true;
 			window.setTimeout(actuatorDeltasResizeHandler(), 50);

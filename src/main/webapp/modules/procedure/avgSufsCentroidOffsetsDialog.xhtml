@@ -18,7 +18,7 @@ function runDrawAvgSufsOffsets() {
 
 	window.setTimeout(function() {drawAvgSufsCentroidOffsets(); }, 10);
 	
-	$(PF('avgSufsCentroidOffsetDisplayDialog').jqId).on('resize', function(){
+	$(PF('avgSufsCentroidOffsetDisplayDialog').jqId).off('resize.viz').on('resize.viz', function(){
 		if (!resizing) {
 			resizing = true;
 			window.setTimeout(avgSufsCentroidOffsetsResizeHandler(), 100);

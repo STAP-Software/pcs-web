@@ -22,7 +22,7 @@ function runDrawOffsets() {
 
 	window.setTimeout(function() {drawCentroidOffsets(true,true); }, 10);
 	
-	$(PF('centroidOffsetDisplayDialog').jqId).on('resize', function(){
+	$(PF('centroidOffsetDisplayDialog').jqId).off('resize.viz').on('resize.viz', function(){
 		if (!resizing) {
 			resizing = true;
 			window.setTimeout(centroidOffsetsResizeHandler(), 100);

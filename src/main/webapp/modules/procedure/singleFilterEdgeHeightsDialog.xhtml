@@ -22,7 +22,7 @@ function runDrawSingleFilterEdgeHeights() {
 
 	window.setTimeout(function() {drawSingleFilterEdgeHeights(true,true,true); }, 10);
 	
-	$(PF('singleFilterEdgeHeightsDisplayDialog').jqId).on('resize', function(){
+	$(PF('singleFilterEdgeHeightsDisplayDialog').jqId).off('resize.viz').on('resize.viz', function(){
 		if (!resizing) {
 			resizing = true;
 			window.setTimeout(singleFilterEdgeHeightsResizeHandler(), 100);

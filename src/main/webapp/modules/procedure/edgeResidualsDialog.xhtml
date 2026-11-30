@@ -23,7 +23,7 @@ function runDrawEdgeResiduals() {
 
 	window.setTimeout(function() {drawEdgeResiduals(true,true,true); }, 10);
 	
-	$(PF('edgeResidualsDisplayDialog').jqId).on('resize', function(){
+	$(PF('edgeResidualsDisplayDialog').jqId).off('resize.viz').on('resize.viz', function(){
 		if (!resizing) {
 			resizing = true;
 			window.setTimeout(edgeResidualsResizeHandler(), 100);

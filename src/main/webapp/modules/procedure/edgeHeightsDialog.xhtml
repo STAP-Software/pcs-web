@@ -23,7 +23,7 @@ function runDrawEdgeHeights() {
 
 	window.setTimeout(function() {drawEdgeHeights(true,true,true); }, 10);
 	
-	$(PF('edgeHeightsDisplayDialog').jqId).on('resize', function(){
+	$(PF('edgeHeightsDisplayDialog').jqId).off('resize.viz').on('resize.viz', function(){
 		if (!resizing) {
 			resizing = true;
 			window.setTimeout(edgeHeightsResizeHandler(), 100);
