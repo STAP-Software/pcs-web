@@ -350,11 +350,11 @@
 			           		           
 		
 			function markFrame() {
-				window.setTimeout("drawFrame2(true)", 200);
+				window.setTimeout(function() { drawFrame2(true); }, 200);
 			}
 		
 			function drawFrame() {
-				window.setTimeout("reload()", 200);
+				window.setTimeout(reload, 200);
 			}
 		
 			function drawFrame2(mark) {
@@ -396,7 +396,7 @@
 			    button.click();
 		      }
 		      
-			window.setTimeout("reload()", 200);
+			window.setTimeout(reload, 200);
 			
 			//]]>
 		</script>

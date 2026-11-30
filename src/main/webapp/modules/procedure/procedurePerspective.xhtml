@@ -616,12 +616,12 @@
 
 	
 	function drawFrame() {
-		window.setTimeout("drawFrame2(false)", 500);
+		window.setTimeout(function() { drawFrame2(false); }, 500);
 	}
 		
 	function markFrame() {
 		
-		window.setTimeout("drawFrame2(true)", 500);
+		window.setTimeout(function() { drawFrame2(true); }, 500);
 	}
 	
 	function drawFrame2_orig(mark) {
