@@ -21,7 +21,7 @@ function runDrawAvgSufsOffsets() {
 	$(PF('avgSufsCentroidOffsetDisplayDialog').jqId).off('resize.viz').on('resize.viz', function(){
 		if (!resizing) {
 			resizing = true;
-			window.setTimeout(avgSufsCentroidOffsetsResizeHandler(), 100);
+			window.setTimeout(avgSufsCentroidOffsetsResizeHandler, 50);
 		}
 	})
 }
@@ -268,9 +268,9 @@ function drawAvgSufsCentroidOffsets() {
 				<p:commandButton id="closeButton" value="Close" styleClass="dialogbutton" update=":growl :errorGrowl"
 						action="#{asyncController.doCloseGraphicsDisplay}" oncomplete="PF('avgSufsCentroidOffsetDisplayDialog').hide()" />
 				<p:commandButton id="nextButton" value="Next &gt;&gt;" styleClass="dialogbutton" update="avgSufsOffsetsForm :growl :errorGrowl"
-						action="#{visualizationController.doAvgSufsCentroidOffsetsNext}" oncomplete="runDrawAvgSufsOffsets()" />
+						action="#{visualizationController.doAvgSufsCentroidOffsetsNext}" oncomplete="avgSufsCentroidOffsetsResizeHandler()" />
 				<p:commandButton id="backButton" value="&lt;&lt; Back" styleClass="dialogbutton" update="avgSufsOffsetsForm :growl :errorGrowl"
-						action="#{visualizationController.doAvgSufsCentroidOffsetsBack}" oncomplete="runDrawAvgSufsOffsets()" />
+						action="#{visualizationController.doAvgSufsCentroidOffsetsBack}" oncomplete="avgSufsCentroidOffsetsResizeHandler()" />
 			</h:panelGroup>
 
 		</h:form>

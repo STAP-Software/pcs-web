@@ -21,7 +21,7 @@ function runDrawSufsOffsets() {
 	$(PF('sufsCentroidOffsetDisplayDialog').jqId).off('resize.viz').on('resize.viz', function(){
 		if (!resizing) {
 			resizing = true;
-			window.setTimeout(sufsCentroidOffsetsResizeHandler(), 100);
+			window.setTimeout(sufsCentroidOffsetsResizeHandler, 50);
 		}
 	})
 }
@@ -247,9 +247,9 @@ function drawSufsCentroidOffsets() {
 				<p:commandButton id="closeButton" value="Close" styleClass="dialogbutton" update=":growl :errorGrowl"
 						action="#{asyncController.doCloseGraphicsDisplay}" oncomplete="PF('sufsCentroidOffsetDisplayDialog').hide()" />
 				<p:commandButton id="nextButton" value="Next &gt;&gt;" styleClass="dialogbutton" update="sufsOffsetsForm :growl :errorGrowl"
-						action="#{visualizationController.doSufsCentroidOffsetsNext}" oncomplete="runDrawSufsOffsets()" />
+						action="#{visualizationController.doSufsCentroidOffsetsNext}" oncomplete="sufsCentroidOffsetsResizeHandler()" />
 				<p:commandButton id="backButton" value="&lt;&lt; Back" styleClass="dialogbutton" update="sufsOffsetsForm :growl :errorGrowl"
-						action="#{visualizationController.doSufsCentroidOffsetsBack}" oncomplete="runDrawSufsOffsets()" />
+						action="#{visualizationController.doSufsCentroidOffsetsBack}" oncomplete="sufsCentroidOffsetsResizeHandler()" />
 			</h:panelGroup>
 
 		</h:form>
