@@ -254,7 +254,7 @@ function drawHexCentered(ctx, x, y, sideLen, number, drawSegment, drawSegNum) {
 
 
 	<p:dialog id="singleFilterEdgeHeightsDialog" header="Measured Edge Heights for Single Filter" widgetVar="singleFilterEdgeHeightsDisplayDialog" closable="false"
-	          width="1180">
+	          width="1180" onShow="singleFilterEdgeHeightsResizeHandler()">
 		<h:form id="singleFilterEdgeHeightsForm">
 
 			<h:inputHidden id="singleFilterEdgeHeights" value="#{visualizationController.singleFilterEdgeHeights}" />

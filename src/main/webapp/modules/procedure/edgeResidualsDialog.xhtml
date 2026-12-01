@@ -300,7 +300,7 @@ function drawHexCentered(ctx, x, y, sideLen, number, drawSegment, drawSegNum) {
 
 
 	<p:dialog id="edgeResidualsDialog" header="Residual Edge Heights" widgetVar="edgeResidualsDisplayDialog" closable="false"
-	          width="1180">
+	          width="1180" onShow="edgeResidualsResizeHandler()">
 		<h:form id="edgeResidualsForm">
 
 			<h:inputHidden id="edgeResiduals" value="#{visualizationController.edgeResiduals}" />

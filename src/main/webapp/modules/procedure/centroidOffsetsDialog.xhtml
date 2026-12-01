@@ -200,7 +200,7 @@ function drawHex(ctx, x, y, newSideLen, number, drawSegment, drawSegNum) {
 
 
 	<p:dialog id="centroidOffsetDialog" header="Centroid Offsets" widgetVar="centroidOffsetDisplayDialog" closable="false"
-	          width="1232">
+	          width="1232" onShow="centroidOffsetsResizeHandler()">
 		<h:form id="offsetsForm">
 
 			<h:inputHidden id="centroidOffsetXs" value="#{visualizationController.centroidOffsetXs}" />

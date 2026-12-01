@@ -356,7 +356,7 @@ function drawHex2(ctx, x, y, sideLen, number, drawSegment, drawSegNum, act1Posit
 
 
 	<p:dialog id="actDeltasDialog" header="Primary Mirror Actuator Deltas" widgetVar="actuatorDeltasDisplayDialog" closable="false"
-	          width="1336">
+	          width="1336" onShow="actuatorDeltasResizeHandler()">
 		<h:form id="actDeltasForm">
 
 			<h:inputHidden id="centDefXs" value="#{visualizationController.segCentersX}" />

@@ -303,7 +303,7 @@ function drawHexCentered(ctx, x, y, sideLen, number, drawSegment, drawSegNum) {
 
 
 	<p:dialog id="edgeHeightsDialog" header="Measured Edge Heights" widgetVar="edgeHeightsDisplayDialog" closable="false"
-	          width="1180">
+	          width="1180" onShow="edgeHeightsResizeHandler()">
 		<h:form id="edgeHeightsForm">
 
 			<h:inputHidden id="edgeHeights" value="#{visualizationController.edgeHeights}" />

@@ -153,7 +153,7 @@ function drawAvgSufsCentroidOffsets() {
 
 
 	<p:dialog id="avgSufsCentroidOffsetDialog" header="SUFS Avg Centroid Offsets" widgetVar="avgSufsCentroidOffsetDisplayDialog" closable="false"
-	          width="1235" height="924">
+	          width="1235" height="924" onShow="avgSufsCentroidOffsetsResizeHandler()">
 		<h:form id="avgSufsOffsetsForm">
 
 			<h:inputHidden id="centroidOffsetXs" value="#{visualizationController.centroidOffsetXs}" />
