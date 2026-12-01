@@ -41,7 +41,7 @@ function runDrawSpots() {
         dlg.jq.on('resize', function () {
             if (!resizing) {
                 resizing = true;
-                window.setTimeout(centroidsResizeHandler, 1000);
+                window.setTimeout(centroidsResizeHandler, 100);
             }
         });
     }
@@ -123,7 +123,12 @@ function drawSpots() {
 
 
 
-	<p:dialog id="centroidsDialog" header="Centroids Visualization Display" widgetVar="centroidsDisplayDialog" closable="false" position="right" onShow="centroidsResizeHandler()">  
+	<p:dialog id="centroidsDialog" header="Centroids Visualization Display" widgetVar="centroidsDisplayDialog" closable="false" 
+		my="right center"
+		position="right-10 center" 
+		width="586"
+		onShow="centroidsResizeHandler()">  
+   		
    		<h:form id="spotsForm">
 
    		<h:inputHidden id="centroidXs" value="#{visualizationController.centroidXs}" />
