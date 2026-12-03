@@ -6,7 +6,7 @@
 
   
    <persistence-unit name="PEASDatabase">
-      <provider>org.hibernate.ejb.HibernatePersistence</provider>
+      <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
       <jta-data-source>java:/PEASDS</jta-data-source>
 
 	<properties>
