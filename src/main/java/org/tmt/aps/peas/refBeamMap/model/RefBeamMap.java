@@ -6,6 +6,7 @@
 package org.tmt.aps.peas.refBeamMap.model;
 
 import java.util.Date;
+import java.util.List;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -17,6 +18,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
@@ -35,7 +37,7 @@ import jakarta.persistence.TemporalType;
 		    name = "findCurrentRefBeamMapId",
 		    query = "SELECT rb.refBeamMapId FROM RefBeamMap rb " +
 		            "INNER JOIN rb.centroidMap cm " +
-		            "INNER JOIN rb.procedureRefBeamMap prb " +
+		            "INNER JOIN rb.procedureRefBeamMapList prb " +
 		            "INNER JOIN prb.procedure p " +
 		            "INNER JOIN p.procedureType pt " +
 		            "WHERE rb.instrumentId = :instrumentId " +
@@ -49,7 +51,7 @@ import jakarta.persistence.TemporalType;
 		    name = "findCurrentSufsRefBeamMapId",
 		    query = "SELECT rb.refBeamMapId FROM RefBeamMap rb " +
 		            "INNER JOIN rb.centroidMap cm " +
-		            "INNER JOIN rb.procedureRefBeamMap prb " +
+		            "INNER JOIN rb.procedureRefBeamMapList prb " +
 		            "INNER JOIN prb.procedure p " +
 		            "INNER JOIN p.procedureType pt " +
 		            "WHERE rb.instrumentId = :instrumentId " +
@@ -64,7 +66,7 @@ import jakarta.persistence.TemporalType;
 		    name = "findNewestRefBeamMapId",
 		    query = "SELECT rb.refBeamMapId FROM RefBeamMap rb " +
 		            "INNER JOIN rb.centroidMap cm " +
-		            "INNER JOIN rb.procedureRefBeamMap prb " +
+		            "INNER JOIN rb.procedureRefBeamMapList prb " +
 		            "INNER JOIN prb.procedure p " +
 		            "INNER JOIN p.procedureType pt " +
 		            "WHERE rb.instrumentId = :instrumentId " +
@@ -77,7 +79,7 @@ import jakarta.persistence.TemporalType;
 		    name = "findNewestSufsRefBeamMapId",
 		    query = "SELECT rb.refBeamMapId FROM RefBeamMap rb " +
 		            "INNER JOIN rb.centroidMap cm " +
-		            "INNER JOIN rb.procedureRefBeamMap prb " +
+		            "INNER JOIN rb.procedureRefBeamMapList prb " +
 		            "INNER JOIN prb.procedure p " +
 		            "INNER JOIN p.procedureType pt " +
 		            "WHERE rb.instrumentId = :instrumentId " +
@@ -91,11 +93,6 @@ import jakarta.persistence.TemporalType;
 		    name = "findRefBeamMapByIdFull",
 		    query = "SELECT rb FROM RefBeamMap rb " +
 		            "INNER JOIN FETCH rb.centroidMap " +
-		            "INNER JOIN FETCH rb.procedureRefBeamMap " +
-		            "INNER JOIN rb.procedureRefBeamMap.procedure p " +   // plain join, alias allowed, for navigation only
-		            "INNER JOIN FETCH p.procedureCcdFrameList " +        // fetch via path, no alias
-		            "INNER JOIN FETCH p.procedureCcdFrameList.ccdFrame " +
-		            "INNER JOIN FETCH p.procedureCcdFrameList.ccdFrame.cameraState " +
 		            "WHERE rb.refBeamMapId = :refBeamMapId"
 			),
 		@NamedQuery(
@@ -137,8 +134,8 @@ public class RefBeamMap {
 	@JoinColumn (name="centroidMapId")
 	private CentroidMap centroidMap;
 
-	@OneToOne (fetch = FetchType.LAZY, mappedBy="refBeamMap")
-	private ProcedureRefBeamMap procedureRefBeamMap;
+	@OneToMany (fetch = FetchType.LAZY, mappedBy="refBeamMap")
+	private List<ProcedureRefBeamMap> procedureRefBeamMapList;
 
 	
 	public Long getRefBeamMapId() {
@@ -203,12 +200,12 @@ public class RefBeamMap {
 		return refBeamMapId == null;
 	}
 
-	public ProcedureRefBeamMap getProcedureRefBeamMap() {
-		return procedureRefBeamMap;
+	public List<ProcedureRefBeamMap> getProcedureRefBeamMapList() {
+		return procedureRefBeamMapList;
 	}
 
-	public void setProcedureRefBeamMap(ProcedureRefBeamMap procedureRefBeamMap) {
-		this.procedureRefBeamMap = procedureRefBeamMap;
+	public void setProcedureRefBeamMapList(List<ProcedureRefBeamMap> procedureRefBeamMapList) {
+		this.procedureRefBeamMapList = procedureRefBeamMapList;
 	}
 
 

@@ -291,7 +291,7 @@
 								</h:panelGroup>
 									
 								<h:outputLabel value="Ref Map Used" rendered="#{procedureController.procedure.procedureState eq 3 and not empty procedureController.refMapFilename}" />
-								<h:outputText value="#{procedureController.refMapFilename}" rendered="#{procedureController.procedure.procedureState eq 3 and not empty procedureController.refMapFilename}" />
+								<h:outputText value="#{procedureController.refMapFilename}" style="white-space: pre-line;" rendered="#{procedureController.procedure.procedureState eq 3 and not empty procedureController.refMapFilename}" />
 								
 								<h:outputLabel value="ACS Snap # After" rendered="#{procedureController.procedure.procedureState eq 3}" />
 								<h:outputText size="4" value="#{procedureController.procedure.procedureOutput.m1SnapNumberAfterDisplayText}" rendered="#{procedureController.procedure.procedureState eq 3}" />

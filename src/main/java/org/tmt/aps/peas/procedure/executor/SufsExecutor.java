@@ -213,6 +213,8 @@ public class SufsExecutor {
 			}
 
 			procedureExecutionState.setCurrentRefMap(currentRefMap);
+			
+			procedureExecutionState.addUsedRefMap(currentRefMap);
 
 			logger.debug("light source 1 = " + procedureConfig.getLightSource());
 

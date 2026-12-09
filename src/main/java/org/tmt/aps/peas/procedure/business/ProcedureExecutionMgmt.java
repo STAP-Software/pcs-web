@@ -419,16 +419,27 @@ public class ProcedureExecutionMgmt {
 			// associate ref beam maps
 			
 			// V3.0 - associate ref beam map directly with procedure
+			/***
+			 * The Create Ref Map branch matters because the execution state singleton is shared. 
+			 * When the auto Create Ref Map subprocedure runs inside Narrow Band, it calls performProcedureCompletion. 
+			 * Without that branch, the subprocedure would also get the maps from the parent's earlier filters. 
+			 * With it, the subprocedure gets only the map it created. The parent then looks up that new map and adds it to its list, 
+			 * so the map ends up associated with both procedures, the same as in v2.
+			 */
 					 
-			if (procedureExecutionState.getCurrentRefMap() != null) {
-				
-				RefBeamMap refBeamMap = procedureExecutionState.getCurrentRefMap();
-				
-				centroidMapMgmt.associateRefBeamMap(refBeamMap, procedure);
-			
-				logger.debug("performProcedureCompletion::ref maps associated");
+			if (procedure.getProcedureType().isCreateRefMap()) {
+				// the map this procedure created
+				if (procedureExecutionState.getCurrentRefMap() != null) {
+					centroidMapMgmt.associateRefBeamMap(procedureExecutionState.getCurrentRefMap(), procedure);
+				}
+			} else {
+				// every map used (one per filter for narrow band)
+				for (RefBeamMap refBeamMap : procedureExecutionState.getUsedRefMaps()) {
+					centroidMapMgmt.associateRefBeamMap(refBeamMap, procedure);
+				}
 			}
-
+			
+			logger.debug("performProcedureCompletion::ref maps associated");
 			
 
 			

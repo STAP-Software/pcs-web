@@ -13,7 +13,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
@@ -32,7 +32,8 @@ import org.tmt.aps.peas.procedure.model.Procedure;
         query = "SELECT prbm FROM ProcedureRefBeamMap prbm " +
                 "INNER JOIN FETCH prbm.refBeamMap " +   // no alias
                 "INNER JOIN prbm.procedure p " +        // normal join with alias for filtering
-                "WHERE p.procedureId = :procedureId"
+                "WHERE p.procedureId = :procedureId " +
+                "ORDER BY prbm.procedureRefBeamMapId"
     )
 })
 
@@ -50,11 +51,11 @@ public class ProcedureRefBeamMap {
 		)
 	private Long procedureRefBeamMapId;
 
-	@OneToOne (fetch = FetchType.LAZY)
+	@ManyToOne (fetch = FetchType.LAZY)
 	@JoinColumn(name = "refBeamMapId")
 	private RefBeamMap refBeamMap;
 
-	@OneToOne (fetch = FetchType.LAZY)
+	@ManyToOne (fetch = FetchType.LAZY)
 	@JoinColumn(name = "procedureId")
 	private Procedure procedure;
 	

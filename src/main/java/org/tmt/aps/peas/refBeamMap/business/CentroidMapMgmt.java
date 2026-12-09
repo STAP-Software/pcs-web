@@ -477,16 +477,14 @@ public class CentroidMapMgmt {
 	 * @param procedureId the procedure Id
 	 * @return a procedureRefBeamMap entry, or null if the procedure did not use a reference beam map
 	 */
-	public ProcedureRefBeamMap findRefBeamMapForProcedure(Long procedureId) {
+	public List<ProcedureRefBeamMap> findRefBeamMapsForProcedure(Long procedureId) {
 
 		TypedQuery<ProcedureRefBeamMap> query = em.createNamedQuery("findRefBeamMapsForProcedure", ProcedureRefBeamMap.class);
 		query.setParameter("procedureId", procedureId);
 
-		query.setMaxResults(1);
-
 		// procedures that do not use a reference beam map (e.g. Center Telescope) have no entry
-		List<ProcedureRefBeamMap> results = query.getResultList();
-		return results.isEmpty() ? null : results.get(0);
+		return query.getResultList();
+
 	}
 
 	

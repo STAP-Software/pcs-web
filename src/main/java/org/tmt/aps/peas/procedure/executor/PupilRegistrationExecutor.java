@@ -173,6 +173,7 @@ public class PupilRegistrationExecutor {
 			
 			procedureExecutionState.setCurrentRefMap(currentRefMap);
 
+			procedureExecutionState.addUsedRefMap(currentRefMap);
 			
 			/**********************************************/
 			/*                 Ready Camera               */

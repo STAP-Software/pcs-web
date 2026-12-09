@@ -8,6 +8,9 @@ package org.tmt.aps.peas.procedure.business;
 import jakarta.ejb.Singleton;
 import jakarta.inject.Named;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.jboss.logging.Logger;
 import org.tmt.aps.peas.common.cdi.Abortable;
 import org.tmt.aps.peas.frame.model.CcdFrame;
@@ -43,6 +46,7 @@ public class ProcedureExecutionState {
 	private CcdFrame currentFrame;
 	private ProcedureCcdFrame currentProcedureCcdFrame;
 	private RefBeamMap currentRefMap;
+	private List<RefBeamMap> usedRefMaps = new ArrayList<RefBeamMap>();
 	private ProcedureOutput currentProcedureOutput;
 	private Procedure currentProcedure;
 	private Throwable procedureException;
@@ -62,6 +66,7 @@ public class ProcedureExecutionState {
 		currentProcedureCcdFrame = null;
 		procedureCcdFrameCount = 0;
 		currentRefMap = null;
+		usedRefMaps.clear();
 		currentProcedureOutput = null;
 	}
 	
@@ -110,6 +115,20 @@ public class ProcedureExecutionState {
 	public void setCurrentRefMap(RefBeamMap currentRefMap) {
 		this.currentRefMap = currentRefMap;
 	}
+	
+	// V3.0 - all ref maps used by the procedure (one per filter for narrow band), associated at completion
+	public void addUsedRefMap(RefBeamMap refMap) {
+		if (refMap != null && usedRefMaps.stream().noneMatch(m -> m.getRefBeamMapId().equals(refMap.getRefBeamMapId()))) {
+			usedRefMaps.add(refMap);
+		}
+	}
+
+	public List<RefBeamMap> getUsedRefMaps() {
+		return usedRefMaps;
+	}
+	
+	
+	
 
 	public Procedure getCurrentProcedure() {
 		return currentProcedure;

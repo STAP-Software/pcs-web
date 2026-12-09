@@ -1111,15 +1111,12 @@ public class ComputationLibraryImpl {
 		logger.info(MessageGenerator.generateMessage("computation.start", "autoRefMapCheck"));
 		
 		
-		logger.infof("autoRefMapCheck: refMap=%d checkFrameProcedure=%d type=%d",
-			    currentRefMap.getRefBeamMapId(),
-			    currentRefMap.getProcedureRefBeamMap().getProcedure().getProcedureId(),
-			    currentRefMap.getProcedureRefBeamMap().getProcedure().getProcedureType().getProcedureTypeId());
-		
-		
 		ProcedureCcdFrame procedureCcdFrame = frameMgmt.findRefBeamMapProcedureCcdFrame(currentRefMap.getRefBeamMapId());
 		
-	
+		
+		logger.infof("autoRefMapCheck: refMap=%d", currentRefMap.getRefBeamMapId());
+		
+		
 		JavaComputations.autoRefMapCheck(autoRefMapConfig, currentCoarsePosition, currentFinePosition, ccdLeftTemperature, ccdRightTemperature,  
 				numIterations, currentDate, currentRefMap, procedureCcdFrame);
 		
