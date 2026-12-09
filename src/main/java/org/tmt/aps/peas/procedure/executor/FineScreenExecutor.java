@@ -155,6 +155,8 @@ public class FineScreenExecutor {
 					procedureConfig.getPupilMask().getPupilMaskType().getPupilMaskTypeId(), procedureConfig.getFilter().getFilterType()
 							.getFilterTypeId(), -1);
 
+			
+			
 			if (procedureConfig.getFrameSource() == Constants.FRAME_SOURCE_CCD || currentRefMap == null) {
 
 				boolean autoTakeRefMap = false;

@@ -197,7 +197,7 @@ public class NarrowBandPhasingExecutor {
 						currentFilter.getFilterType().getFilterTypeId(), -1);
 				
 				
-				
+
 				
 	
 				if (procedureConfig.getFrameSource() == Constants.FRAME_SOURCE_CCD || currentRefMap == null) {

@@ -52,6 +52,7 @@ public class ProcedureExecutionState {
 	private Throwable procedureException;
 	private ProcedureOutputable currentOutputTarget;
 	private int procedureCcdFrameCount;
+	private int procedureCcdFrameCountStack;
 
 	public void init(Procedure procedure) {
 		currentProcedure = procedure;
@@ -192,6 +193,10 @@ public class ProcedureExecutionState {
 	public void setPendingSubProcedure(Procedure pendingSubProcedure) {
 		this.pendingSubProcedure = pendingSubProcedure;
 		subProcedureStartRequested = true;
+		
+		// V3.0 - subprocedure frames are numbered from 0; parent count restored when control returns
+		procedureCcdFrameCountStack = procedureCcdFrameCount;
+		procedureCcdFrameCount = 0; 
 	}
 
 	/**
@@ -214,8 +219,8 @@ public class ProcedureExecutionState {
 		
 		currentProcedure = procedureStack;
 		procedureStack = null;
-		// V3.0 - reset the frame count when starting the actual procedure
-		procedureCcdFrameCount = 0;
+		// V3.0 - restore the superprocedure's frame count
+		procedureCcdFrameCount = procedureCcdFrameCountStack;
 		subProcedureEndRequested = true;
 		
 		logger.info("TRANSFER CONTROL FROM SUB_PRCEDURE:: currentProcedureOutput = " + currentProcedureOutput.getClass().getName());
